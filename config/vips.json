@@ -1,0 +1,51 @@
+{
+  "vips": [
+    {
+      "name": "Alice Johnson",
+      "aliases": [
+        "Alice J.",
+        "A. Johnson"
+      ],
+      "official_handles": [
+        "@alice_official"
+      ]
+    },
+    {
+      "name": "Ravi Kumar",
+      "aliases": [
+        "R. Kumar",
+        "RK"
+      ],
+      "official_handles": [
+        "@ravi_k"
+      ]
+    },
+    {
+      "name": "Fatima Noor",
+      "aliases": [
+        "F. Noor"
+      ],
+      "official_handles": [
+        "@fatima_noor"
+      ]
+    }
+  ],
+  "keywords": {
+    "weapon": [
+      "gun",
+      "shoot",
+      "bomb",
+      "knife",
+      "rifle",
+      "AK-47"
+    ],
+    "time_place": [
+      "tonight",
+      "at the rally",
+      "stadium",
+      "7pm",
+      "tomorrow",
+      "address"
+    ]
+  }
+}

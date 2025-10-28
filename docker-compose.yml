@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vip
+      POSTGRES_PASSWORD: vip
+      POSTGRES_DB: vipdb
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./services/api
+    environment:
+      DATABASE_URL: postgresql+psycopg://vip:vip@postgres:5432/vipdb
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis, postgres]
+    ports: ["8000:8000"]
+
+  collector:
+    build: ./services/collector
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      VIP_CONFIG: /app/vips.json
+      COLLECT_INTERVAL_SEC: "3"
+    volumes:
+      - ./config/vips.json:/app/vips.json:ro
+    depends_on: [redis]
+
+  processor:
+    build: ./services/processor
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      VIP_CONFIG: /app/vips.json
+    volumes:
+      - ./config/vips.json:/app/vips.json:ro
+    depends_on: [redis]
+
+  modeler:
+    build: ./services/modeler
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis]
+
+  web:
+    build: ./services/web
+    depends_on: [api]
+    ports: ["5173:5173"]
+
+volumes:
+  pgdata:
